@@ -270,6 +270,7 @@ purchase tool.
 | Variable | Default | Constraint |
 | --- | --- | --- |
 | `PORT` | `8787` | Codex stdio config uses `8788` to avoid collisions |
+| `HOST` | unset (all interfaces) | Codex stdio config uses `127.0.0.1` so other devices cannot reach the handoff |
 | `BASE_URL` | `http://localhost:8787` | Must be the public HTTPS origin for ChatGPT |
 | `WOVEN_DB` | `./data/woven.db` | Local demo state; ignored by Git |
 | `PAYMENT_MODE` | `simulated` | Every other value fails closed |

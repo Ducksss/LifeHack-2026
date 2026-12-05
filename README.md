@@ -442,6 +442,7 @@ npm run video:render # render output/Woven-Judge-Video.mp4
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `8787` | HTTP server port |
+| `HOST` | unset (all interfaces) | Interface the HTTP server listens on; the Codex plugin sets `127.0.0.1` |
 | `BASE_URL` | `http://localhost:8787` | Public widget asset/CSP origin |
 | `WOVEN_DB` | `./data/woven.db` | SQLite demo state |
 | `PAYMENT_MODE` | `simulated` | Guardrail; every other value fails closed |

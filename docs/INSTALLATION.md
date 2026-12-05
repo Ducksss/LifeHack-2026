@@ -94,7 +94,8 @@ remain cited research-only leads, never checkout-capable offers.
 
 You do not need to run `npm start` for this path. The plugin host launches the
 bundled stdio server itself. The Choice Center is embedded in the MCP resource;
-local port `8788` is used only for the simulated identity handoff.
+local port `8788` is used only for the simulated identity handoff, and it
+accepts connections from this computer only (`HOST=127.0.0.1`).
 
 ### Expected result
 

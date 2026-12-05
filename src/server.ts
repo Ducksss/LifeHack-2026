@@ -520,9 +520,13 @@ async function apiAsync(res: Response, work: () => Promise<unknown>): Promise<vo
   }
 }
 
-const httpServer = app.listen(port, () => {
+// HOST limits which network interface the HTTP server accepts connections on.
+// The local Codex plugin sets 127.0.0.1; unset keeps all interfaces for Docker.
+const host = process.env.HOST?.trim() || undefined;
+const onListen = () => {
   console.error(`Woven ready: ${baseUrl}/mcp · ${baseUrl}/webmcp · ${baseUrl}/demo · ${baseUrl}/identity · ${baseUrl}/merchant`);
-});
+};
+const httpServer = host ? app.listen(port, host, onListen) : app.listen(port, onListen);
 
 if (process.argv.includes("--stdio")) {
   const server = createMcpServer();
