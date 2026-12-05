@@ -520,11 +520,24 @@ async function apiAsync(res: Response, work: () => Promise<unknown>): Promise<vo
   }
 }
 
-const httpServer = app.listen(port, () => {
+// HOST limits which network interface the HTTP server accepts connections on.
+// The local Codex plugin sets 127.0.0.1; unset keeps all interfaces for Docker.
+const host = process.env.HOST?.trim() || undefined;
+const stdioMode = process.argv.includes("--stdio");
+// Express 5 also calls this callback when the bind fails (for example, a busy port or an
+// address this machine does not have), so check for an error before announcing readiness.
+const onListen = (error?: Error) => {
+  if (error) {
+    console.error(`Woven HTTP server could not listen on ${host ?? "all interfaces"}, port ${port}: ${error.message}`);
+    // In stdio mode the MCP tools still work without the HTTP pages, so keep running.
+    if (!stdioMode) process.exit(1);
+    return;
+  }
   console.error(`Woven ready: ${baseUrl}/mcp · ${baseUrl}/webmcp · ${baseUrl}/demo · ${baseUrl}/identity · ${baseUrl}/merchant`);
-});
+};
+const httpServer = host ? app.listen(port, host, onListen) : app.listen(port, onListen);
 
-if (process.argv.includes("--stdio")) {
+if (stdioMode) {
   const server = createMcpServer();
   await server.connect(new StdioServerTransport());
 }
