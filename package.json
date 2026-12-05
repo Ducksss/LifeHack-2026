@@ -38,7 +38,7 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "tailwind-merge": "^3.6.0",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@remotion/cli": "4.0.518",
@@ -54,5 +54,8 @@
     "tsx": "^4.20.4",
     "typescript": "^5.9.2",
     "vite": "^7.1.1"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
   }
 }
